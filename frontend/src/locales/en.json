@@ -1,0 +1,138 @@
+{
+  "app": {
+    "title": "DPR Quality Assessment System",
+    "subtitle": "Ministry of Development of North Eastern Region"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "upload": "Upload DPR",
+    "analysis": "Analysis",
+    "reports": "Reports",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "welcome": "Welcome to DPR Assessment System",
+    "totalDocuments": "Total Documents",
+    "pendingAnalysis": "Pending Analysis",
+    "completedAnalysis": "Completed Analysis",
+    "highRiskProjects": "High Risk Projects",
+    "recentUploads": "Recent Uploads",
+    "analysisOverview": "Analysis Overview"
+  },
+  "upload": {
+    "title": "Upload DPR Document",
+    "dragAndDrop": "Drag and drop your DPR files here, or click to select",
+    "supportedFormats": "Supported formats: PDF, DOC, DOCX (Max: 50MB)",
+    "projectDetails": "Project Details",
+    "projectType": "Project Type",
+    "projectTitle": "Project Title",
+    "state": "State",
+    "district": "District",
+    "estimatedCost": "Estimated Cost (₹)",
+    "duration": "Duration (months)",
+    "submit": "Upload & Analyze",
+    "processing": "Processing..."
+  },
+  "analysis": {
+    "title": "DPR Analysis Results",
+    "overallScore": "Overall Score",
+    "completeness": "Completeness",
+    "technicalFeasibility": "Technical Feasibility",
+    "compliance": "Compliance",
+    "riskAssessment": "Risk Assessment",
+    "recommendations": "Recommendations",
+    "missingElements": "Missing Elements",
+    "exportReport": "Export Report",
+    "status": {
+      "analyzed": "Analyzed",
+      "processing": "Processing",
+      "error": "Error",
+      "uploaded": "Uploaded",
+      "notFound": "Not Found"
+    },
+    "scoreOverview": "Score Overview",
+    "completenessScore": "Completeness Score",
+    "technicalScore": "Technical Feasibility Score",
+    "complianceScore": "Compliance Score",
+    "missingSections": "Missing Sections",
+    "processingMessage": "Processing Your Document",
+    "processingDescription": "This may take a few minutes. The system is analyzing your document for completeness, technical feasibility, and compliance.",
+    "errorOccurred": "An error occurred during analysis",
+    "noResultsFound": "No analysis results found. Please check the document ID or try again later.",
+    "analyzing": "Analyzing document",
+    "noData": "No analysis data available",
+    "startAnalysis": "Start Analysis",
+    "tabs": {
+      "risk": "Risk Analysis",
+      "compliance": "Compliance Analysis",
+      "report": "Full Report"
+    },
+    "risk": {
+      "title": "Risk Analysis",
+      "overallRisk": "Overall Risk Score",
+      "riskLevel": "Risk Level",
+      "riskFactors": "Risk Factors",
+      "lowRisk": "Low Risk",
+      "moderateRisk": "Moderate Risk",
+      "highRisk": "High Risk",
+      "criticalRisk": "Critical Risk"
+    },
+    "complianceAnalysis": {
+      "title": "Compliance Analysis",
+      "overallStatus": "Overall Status",
+      "complianceScore": "Compliance Score",
+      "categoryScores": "Category Scores",
+      "issues": "Compliance Issues",
+      "compliant": "Compliant",
+      "partiallyCompliant": "Partially Compliant",
+      "nonCompliant": "Non-Compliant",
+      "severity": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      }
+    },
+    "report": {
+      "title": "Analysis Report",
+      "executiveSummary": "Executive Summary",
+      "keyFindings": "Key Findings",
+      "detailedAnalysis": "Detailed Analysis",
+      "reportType": "Report Type",
+      "generatedOn": "Generated on",
+      "downloadReport": "Download Report",
+      "printReport": "Print Report"
+    },
+    "retrying": "Retrying... (Attempt {{count}} of {{max}})",
+    "attemptingRetry": "Attempting retry {{count}} of {{max}}",
+    "fetchError": "Failed to fetch analysis results"
+  },
+  "auth": {
+    "login": "Login",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot Password?",
+    "loginButton": "Sign In",
+    "invalidCredentials": "Invalid credentials"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "download": "Download",
+    "search": "Search",
+    "filter": "Filter",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Information",
+    "back": "Back",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "networkError": "Network error. Please check your connection."
+  }
+}

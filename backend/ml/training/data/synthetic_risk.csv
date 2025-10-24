@@ -1,0 +1,201 @@
+text,financial,schedule,regulatory,environmental,mitigation,overall_score
+timeline slippage. compliance issue. the project will improve connectivity,0,1,1,0,0,0.509
+budget overrun. delay. design is finalized,1,1,0,0,0,0.472
+compliance issue. contingency. stakeholder meetings are planned,0,0,1,0,1,0.221
+budget overrun. timeline slippage. design is finalized,1,1,0,0,0,0.504
+timeline slippage. stakeholder meetings are planned,0,1,0,0,0,0.27
+cost escalation. design is finalized,1,0,0,0,0,0.228
+timeline slippage. the project will improve connectivity,0,1,0,0,0,0.261
+cost escalation. late milestones. compliance issue. the project will improve connectivity,1,1,1,0,0,0.723
+insufficient funds. licensing pending. pollution concerns. backup strategy. stakeholder meetings are planned,1,0,1,1,1,0.501
+insufficient funds. contingency. design is finalized,1,0,0,0,1,0.134
+budget overrun. tight deadline. backup strategy. design is finalized,1,1,0,0,1,0.353
+regulatory approval. resources are allocated,0,0,1,0,0,0.277
+insufficient funds. resources are allocated,1,0,0,0,0,0.297
+licensing pending. stakeholder meetings are planned,0,0,1,0,0,0.215
+risk reduction. design is finalized,0,0,0,0,1,0.0
+mitigation plan. the project will improve connectivity,0,0,0,0,1,0.023
+pollution concerns. stakeholder meetings are planned,0,0,0,1,0,0.227
+compliance issue. risk reduction. design is finalized,0,0,1,0,1,0.215
+delay. contingency. the project will improve connectivity,0,1,0,0,1,0.132
+delay. ecological risk. backup strategy. stakeholder meetings are planned,0,1,0,1,1,0.354
+pollution concerns. stakeholder meetings are planned,0,0,0,1,0,0.209
+late milestones. the project will improve connectivity,0,1,0,0,0,0.206
+compliance issue. pollution concerns. contingency. resources are allocated,0,0,1,1,1,0.346
+delay. regulatory approval. stakeholder meetings are planned,0,1,1,0,0,0.467
+late milestones. environmental impact. resources are allocated,0,1,0,1,0,0.543
+late milestones. licensing pending. environmental impact. the project will improve connectivity,0,1,1,1,0,0.775
+unrealistic budget. environmental impact. the project will improve connectivity,1,0,0,1,0,0.51
+delay. the project will improve connectivity,0,1,0,0,0,0.262
+risk reduction. stakeholder meetings are planned,0,0,0,0,1,0.0
+insufficient funds. mitigation plan. the project will improve connectivity,1,0,0,0,1,0.179
+timeline slippage. contingency. design is finalized,0,1,0,0,1,0.208
+risk reduction. the project will improve connectivity,0,0,0,0,1,0.044
+budget overrun. EIA report pending. resources are allocated,1,0,0,1,0,0.47
+late milestones. regulatory approval. pollution concerns. the project will improve connectivity,0,1,1,1,0,0.7
+legal clearance required. mitigation plan. the project will improve connectivity,0,0,1,0,1,0.133
+stakeholder meetings are planned,0,0,0,0,0,0.0
+insufficient funds. stakeholder meetings are planned,1,0,0,0,0,0.268
+late milestones. stakeholder meetings are planned,0,1,0,0,0,0.286
+EIA report pending. design is finalized,0,0,0,1,0,0.28
+regulatory approval. backup strategy. stakeholder meetings are planned,0,0,1,0,1,0.145
+tight deadline. compliance issue. mitigation plan. resources are allocated,0,1,1,0,1,0.335
+risk reduction. stakeholder meetings are planned,0,0,0,0,1,0.008
+late milestones. mitigation plan. design is finalized,0,1,0,0,1,0.215
+budget overrun. compliance issue. risk reduction. resources are allocated,1,0,1,0,1,0.366
+insufficient funds. stakeholder meetings are planned,1,0,0,0,0,0.219
+tight deadline. the project will improve connectivity,0,1,0,0,0,0.23
+insufficient funds. pollution concerns. stakeholder meetings are planned,1,0,0,1,0,0.516
+insufficient funds. tight deadline. ecological risk. mitigation plan. stakeholder meetings are planned,1,1,0,1,1,0.573
+design is finalized,0,0,0,0,0,0.0
+budget overrun. stakeholder meetings are planned,1,0,0,0,0,0.218
+compliance issue. contingency. design is finalized,0,0,1,0,1,0.192
+design is finalized,0,0,0,0,0,0.033
+contingency. resources are allocated,0,0,0,0,1,0.027
+regulatory approval. risk reduction. resources are allocated,0,0,1,0,1,0.214
+cost escalation. tight deadline. pollution concerns. backup strategy. design is finalized,1,1,0,1,1,0.481
+delay. mitigation plan. resources are allocated,0,1,0,0,1,0.155
+unrealistic budget. design is finalized,1,0,0,0,0,0.222
+timeline slippage. design is finalized,0,1,0,0,0,0.292
+the project will improve connectivity,0,0,0,0,0,0.014
+unrealistic budget. timeline slippage. EIA report pending. backup strategy. resources are allocated,1,1,0,1,1,0.55
+delay. risk reduction. stakeholder meetings are planned,0,1,0,0,1,0.19
+mitigation plan. stakeholder meetings are planned,0,0,0,0,1,0.0
+tight deadline. EIA report pending. mitigation plan. stakeholder meetings are planned,0,1,0,1,1,0.396
+budget overrun. contingency. the project will improve connectivity,1,0,0,0,1,0.184
+timeline slippage. mitigation plan. resources are allocated,0,1,0,0,1,0.178
+timeline slippage. legal clearance required. risk reduction. design is finalized,0,1,1,0,1,0.371
+pollution concerns. risk reduction. resources are allocated,0,0,0,1,1,0.21
+late milestones. legal clearance required. resources are allocated,0,1,1,0,0,0.453
+tight deadline. EIA report pending. resources are allocated,0,1,0,1,0,0.506
+tight deadline. design is finalized,0,1,0,0,0,0.265
+compliance issue. risk reduction. design is finalized,0,0,1,0,1,0.18
+insufficient funds. late milestones. licensing pending. ecological risk. contingency. stakeholder meetings are planned,1,1,1,1,1,0.672
+mitigation plan. stakeholder meetings are planned,0,0,0,0,1,0.0
+insufficient funds. tight deadline. regulatory approval. stakeholder meetings are planned,1,1,1,0,0,0.764
+delay. contingency. the project will improve connectivity,0,1,0,0,1,0.15
+delay. environmental impact. risk reduction. the project will improve connectivity,0,1,0,1,1,0.399
+unrealistic budget. pollution concerns. backup strategy. resources are allocated,1,0,0,1,1,0.386
+delay. stakeholder meetings are planned,0,1,0,0,0,0.263
+budget overrun. tight deadline. pollution concerns. backup strategy. resources are allocated,1,1,0,1,1,0.478
+insufficient funds. stakeholder meetings are planned,1,0,0,0,0,0.243
+contingency. resources are allocated,0,0,0,0,1,0.01
+backup strategy. resources are allocated,0,0,0,0,1,0.0
+delay. the project will improve connectivity,0,1,0,0,0,0.209
+resources are allocated,0,0,0,0,0,0.008
+late milestones. pollution concerns. design is finalized,0,1,0,1,0,0.547
+ecological risk. backup strategy. resources are allocated,0,0,0,1,1,0.191
+regulatory approval. backup strategy. the project will improve connectivity,0,0,1,0,1,0.191
+licensing pending. backup strategy. the project will improve connectivity,0,0,1,0,1,0.145
+contingency. stakeholder meetings are planned,0,0,0,0,1,0.0
+unrealistic budget. delay. ecological risk. risk reduction. resources are allocated,1,1,0,1,1,0.517
+ecological risk. stakeholder meetings are planned,0,0,0,1,0,0.286
+unrealistic budget. timeline slippage. EIA report pending. design is finalized,1,1,0,1,0,0.787
+risk reduction. stakeholder meetings are planned,0,0,0,0,1,0.048
+unrealistic budget. late milestones. legal clearance required. design is finalized,1,1,1,0,0,0.799
+regulatory approval. EIA report pending. design is finalized,0,0,1,1,0,0.46
+tight deadline. backup strategy. resources are allocated,0,1,0,0,1,0.159
+design is finalized,0,0,0,0,0,0.045
+stakeholder meetings are planned,0,0,0,0,0,0.013
+mitigation plan. design is finalized,0,0,0,0,1,0.0
+budget overrun. delay. licensing pending. backup strategy. stakeholder meetings are planned,1,1,1,0,1,0.492
+unrealistic budget. compliance issue. EIA report pending. mitigation plan. design is finalized,1,0,1,1,1,0.565
+late milestones. backup strategy. resources are allocated,0,1,0,0,1,0.171
+unrealistic budget. legal clearance required. resources are allocated,1,0,1,0,0,0.452
+delay. the project will improve connectivity,0,1,0,0,0,0.291
+risk reduction. stakeholder meetings are planned,0,0,0,0,1,0.014
+the project will improve connectivity,0,0,0,0,0,0.04
+late milestones. licensing pending. risk reduction. resources are allocated,0,1,1,0,1,0.375
+cost escalation. resources are allocated,1,0,0,0,0,0.283
+unrealistic budget. licensing pending. mitigation plan. stakeholder meetings are planned,1,0,1,0,1,0.375
+unrealistic budget. the project will improve connectivity,1,0,0,0,0,0.226
+insufficient funds. resources are allocated,1,0,0,0,0,0.211
+budget overrun. the project will improve connectivity,1,0,0,0,0,0.264
+environmental impact. resources are allocated,0,0,0,1,0,0.3
+cost escalation. legal clearance required. design is finalized,1,0,1,0,0,0.509
+resources are allocated,0,0,0,0,0,0.0
+unrealistic budget. licensing pending. EIA report pending. resources are allocated,1,0,1,1,0,0.706
+budget overrun. ecological risk. the project will improve connectivity,1,0,0,1,0,0.455
+cost escalation. compliance issue. stakeholder meetings are planned,1,0,1,0,0,0.483
+budget overrun. tight deadline. the project will improve connectivity,1,1,0,0,0,0.516
+budget overrun. tight deadline. EIA report pending. backup strategy. the project will improve connectivity,1,1,0,1,1,0.55
+ecological risk. the project will improve connectivity,0,0,0,1,0,0.273
+backup strategy. design is finalized,0,0,0,0,1,0.0
+unrealistic budget. delay. ecological risk. risk reduction. design is finalized,1,1,0,1,1,0.574
+environmental impact. stakeholder meetings are planned,0,0,0,1,0,0.243
+resources are allocated,0,0,0,0,0,0.0
+tight deadline. mitigation plan. the project will improve connectivity,0,1,0,0,1,0.168
+tight deadline. resources are allocated,0,1,0,0,0,0.267
+the project will improve connectivity,0,0,0,0,0,0.047
+tight deadline. legal clearance required. environmental impact. risk reduction. the project will improve connectivity,0,1,1,1,1,0.551
+the project will improve connectivity,0,0,0,0,0,0.011
+licensing pending. risk reduction. resources are allocated,0,0,1,0,1,0.126
+environmental impact. contingency. design is finalized,0,0,0,1,1,0.167
+insufficient funds. timeline slippage. mitigation plan. stakeholder meetings are planned,1,1,0,0,1,0.316
+legal clearance required. risk reduction. stakeholder meetings are planned,0,0,1,0,1,0.2
+unrealistic budget. late milestones. mitigation plan. the project will improve connectivity,1,1,0,0,1,0.32
+environmental impact. backup strategy. stakeholder meetings are planned,0,0,0,1,1,0.138
+timeline slippage. regulatory approval. mitigation plan. resources are allocated,0,1,1,0,1,0.358
+environmental impact. stakeholder meetings are planned,0,0,0,1,0,0.28
+environmental impact. backup strategy. the project will improve connectivity,0,0,0,1,1,0.165
+insufficient funds. tight deadline. regulatory approval. risk reduction. resources are allocated,1,1,1,0,1,0.548
+compliance issue. ecological risk. the project will improve connectivity,0,0,1,1,0,0.468
+risk reduction. resources are allocated,0,0,0,0,1,0.0
+unrealistic budget. mitigation plan. resources are allocated,1,0,0,0,1,0.171
+insufficient funds. regulatory approval. design is finalized,1,0,1,0,0,0.508
+compliance issue. contingency. the project will improve connectivity,0,0,1,0,1,0.17
+ecological risk. backup strategy. design is finalized,0,0,0,1,1,0.177
+timeline slippage. the project will improve connectivity,0,1,0,0,0,0.279
+delay. contingency. resources are allocated,0,1,0,0,1,0.133
+stakeholder meetings are planned,0,0,0,0,0,0.01
+late milestones. mitigation plan. design is finalized,0,1,0,0,1,0.176
+insufficient funds. tight deadline. contingency. stakeholder meetings are planned,1,1,0,0,1,0.308
+delay. design is finalized,0,1,0,0,0,0.215
+cost escalation. licensing pending. backup strategy. resources are allocated,1,0,1,0,1,0.375
+tight deadline. contingency. resources are allocated,0,1,0,0,1,0.193
+design is finalized,0,0,0,0,0,0.047
+licensing pending. pollution concerns. the project will improve connectivity,0,0,1,1,0,0.521
+delay. ecological risk. the project will improve connectivity,0,1,0,1,0,0.545
+unrealistic budget. risk reduction. stakeholder meetings are planned,1,0,0,0,1,0.164
+cost escalation. delay. stakeholder meetings are planned,1,1,0,0,0,0.454
+mitigation plan. the project will improve connectivity,0,0,0,0,1,0.0
+cost escalation. risk reduction. stakeholder meetings are planned,1,0,0,0,1,0.155
+unrealistic budget. pollution concerns. the project will improve connectivity,1,0,0,1,0,0.513
+regulatory approval. backup strategy. stakeholder meetings are planned,0,0,1,0,1,0.191
+insufficient funds. delay. resources are allocated,1,1,0,0,0,0.475
+budget overrun. delay. mitigation plan. resources are allocated,1,1,0,0,1,0.355
+late milestones. contingency. the project will improve connectivity,0,1,0,0,1,0.197
+tight deadline. compliance issue. risk reduction. design is finalized,0,1,1,0,1,0.399
+tight deadline. regulatory approval. mitigation plan. resources are allocated,0,1,1,0,1,0.344
+backup strategy. resources are allocated,0,0,0,0,1,0.042
+ecological risk. resources are allocated,0,0,0,1,0,0.21
+insufficient funds. late milestones. legal clearance required. risk reduction. design is finalized,1,1,1,0,1,0.502
+legal clearance required. stakeholder meetings are planned,0,0,1,0,0,0.295
+unrealistic budget. delay. licensing pending. the project will improve connectivity,1,1,1,0,0,0.761
+resources are allocated,0,0,0,0,0,0.0
+delay. compliance issue. mitigation plan. resources are allocated,0,1,1,0,1,0.377
+timeline slippage. contingency. the project will improve connectivity,0,1,0,0,1,0.17
+licensing pending. resources are allocated,0,0,1,0,0,0.289
+stakeholder meetings are planned,0,0,0,0,0,0.0
+cost escalation. late milestones. licensing pending. stakeholder meetings are planned,1,1,1,0,0,0.761
+insufficient funds. late milestones. the project will improve connectivity,1,1,0,0,0,0.463
+budget overrun. stakeholder meetings are planned,1,0,0,0,0,0.277
+budget overrun. contingency. resources are allocated,1,0,0,0,1,0.22
+delay. licensing pending. EIA report pending. the project will improve connectivity,0,1,1,1,0,0.75
+cost escalation. timeline slippage. the project will improve connectivity,1,1,0,0,0,0.458
+compliance issue. mitigation plan. design is finalized,0,0,1,0,1,0.214
+pollution concerns. mitigation plan. the project will improve connectivity,0,0,0,1,1,0.141
+EIA report pending. resources are allocated,0,0,0,1,0,0.298
+insufficient funds. compliance issue. contingency. stakeholder meetings are planned,1,0,1,0,1,0.31
+unrealistic budget. resources are allocated,1,0,0,0,0,0.293
+tight deadline. risk reduction. design is finalized,0,1,0,0,1,0.127
+EIA report pending. risk reduction. design is finalized,0,0,0,1,1,0.185
+regulatory approval. risk reduction. resources are allocated,0,0,1,0,1,0.201
+unrealistic budget. tight deadline. pollution concerns. resources are allocated,1,1,0,1,0,0.783
+regulatory approval. resources are allocated,0,0,1,0,0,0.256
+cost escalation. late milestones. ecological risk. design is finalized,1,1,0,1,0,0.752
+cost escalation. timeline slippage. licensing pending. design is finalized,1,1,1,0,0,0.771
+budget overrun. delay. the project will improve connectivity,1,1,0,0,0,0.51
+cost escalation. pollution concerns. contingency. the project will improve connectivity,1,0,0,1,1,0.357
+late milestones. ecological risk. backup strategy. the project will improve connectivity,0,1,0,1,1,0.371
+contingency. design is finalized,0,0,0,0,1,0.041

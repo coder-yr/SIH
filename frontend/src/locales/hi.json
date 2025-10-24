@@ -1,0 +1,138 @@
+{
+  "app": {
+    "title": "डीपीआर गुणवत्ता मूल्यांकन प्रणाली",
+    "subtitle": "पूर्वोत्तर क्षेत्र विकास मंत्रालय"
+  },
+  "navigation": {
+    "dashboard": "डैशबोर्ड",
+    "upload": "डीपीआर अपलोड करें",
+    "analysis": "विश्लेषण",
+    "reports": "रिपोर्ट",
+    "settings": "सेटिंग्स",
+    "logout": "लॉगआउट"
+  },
+  "dashboard": {
+    "welcome": "डीपीआर मूल्यांकन प्रणाली में आपका स्वागत है",
+    "totalDocuments": "कुल दस्तावेज़",
+    "pendingAnalysis": "लंबित विश्लेषण",
+    "completedAnalysis": "पूर्ण विश्लेषण",
+    "highRiskProjects": "उच्च जोखिम परियोजनाएं",
+    "recentUploads": "हाल की अपलोड",
+    "analysisOverview": "विश्लेषण अवलोकन"
+  },
+  "upload": {
+    "title": "डीपीआर दस्तावेज़ अपलोड करें",
+    "dragAndDrop": "अपनी डीपीआर फाइलों को यहां खींचें और छोड़ें, या चुनने के लिए क्लिक करें",
+    "supportedFormats": "समर्थित प्रारूप: PDF, DOC, DOCX (अधिकतम: 50MB)",
+    "projectDetails": "परियोजना विवरण",
+    "projectType": "परियोजना प्रकार",
+    "projectTitle": "परियोजना शीर्षक",
+    "state": "राज्य",
+    "district": "जिला",
+    "estimatedCost": "अनुमानित लागत (₹)",
+    "duration": "अवधि (महीने)",
+    "submit": "अपलोड और विश्लेषण",
+    "processing": "प्रसंस्करण..."
+  },
+  "analysis": {
+    "title": "डीपीआर विश्लेषण परिणाम",
+    "overallScore": "समग्र स्कोर",
+    "completeness": "पूर्णता",
+    "technicalFeasibility": "तकनीकी व्यवहार्यता",
+    "compliance": "अनुपालन",
+    "riskAssessment": "जोखिम मूल्यांकन",
+    "recommendations": "सिफारिशें",
+    "missingElements": "अनुपस्थित तत्व",
+    "exportReport": "रिपोर्ट निर्यात करें",
+    "status": {
+      "analyzed": "विश्लेषित",
+      "processing": "प्रसंस्करण",
+      "error": "त्रुटि",
+      "uploaded": "अपलोड किया गया",
+      "notFound": "नहीं मिला"
+    },
+    "scoreOverview": "स्कोर अवलोकन",
+    "completenessScore": "पूर्णता स्कोर",
+    "technicalScore": "तकनीकी व्यवहार्यता स्कोर",
+    "complianceScore": "अनुपालन स्कोर",
+    "missingSections": "अनुपस्थित अनुभाग",
+    "processingMessage": "आपके दस्तावेज़ का प्रसंस्करण हो रहा है",
+    "processingDescription": "इसमें कुछ मिनट लग सकते हैं। सिस्टम आपके दस्तावेज़ की पूर्णता, तकनीकी व्यवहार्यता और अनुपालन का विश्लेषण कर रहा है।",
+    "errorOccurred": "विश्लेषण के दौरान एक त्रुटि हुई",
+    "noResultsFound": "कोई विश्लेषण परिणाम नहीं मिला। कृपया दस्तावेज़ आईडी की जांच करें या बाद में पुन: प्रयास करें।",
+    "analyzing": "दस्तावेज़ का विश्लेषण हो रहा है",
+    "noData": "कोई विश्लेषण डेटा उपलब्ध नहीं है",
+    "startAnalysis": "विश्लेषण शुरू करें",
+    "tabs": {
+      "risk": "जोखिम विश्लेषण",
+      "compliance": "अनुपालन विश्लेषण",
+      "report": "पूर्ण रिपोर्ट"
+    },
+    "risk": {
+      "title": "जोखिम विश्लेषण",
+      "overallRisk": "समग्र जोखिम स्कोर",
+      "riskLevel": "जोखिम स्तर",
+      "riskFactors": "जोखिम कारक",
+      "lowRisk": "कम जोखिम",
+      "moderateRisk": "मध्यम जोखिम",
+      "highRisk": "उच्च जोखिम",
+      "criticalRisk": "गंभीर जोखिम"
+    },
+    "complianceAnalysis": {
+      "title": "अनुपालन विश्लेषण",
+      "overallStatus": "समग्र स्थिति",
+      "complianceScore": "अनुपालन स्कोर",
+      "categoryScores": "श्रेणी स्कोर",
+      "issues": "अनुपालन मुद्दे",
+      "compliant": "अनुपालन",
+      "partiallyCompliant": "आंशिक अनुपालन",
+      "nonCompliant": "गैर-अनुपालन",
+      "severity": {
+        "critical": "गंभीर",
+        "high": "उच्च",
+        "medium": "मध्यम",
+        "low": "कम"
+      }
+    },
+    "report": {
+      "title": "विश्लेषण रिपोर्ट",
+      "executiveSummary": "कार्यकारी सारांश",
+      "keyFindings": "मुख्य निष्कर्ष",
+      "detailedAnalysis": "विस्तृत विश्लेषण",
+      "reportType": "रिपोर्ट प्रकार",
+      "generatedOn": "पर उत्पन्न",
+      "downloadReport": "रिपोर्ट डाउनलोड करें",
+      "printReport": "रिपोर्ट प्रिंट करें"
+    },
+    "retrying": "पुनः प्रयास... (प्रयास {{count}} / {{max}})",
+    "attemptingRetry": "पुनः प्रयास {{count}} / {{max}}",
+    "fetchError": "विश्लेषण परिणाम प्राप्त करने में विफल"
+  },
+  "auth": {
+    "login": "लॉगिन",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "forgotPassword": "पासवर्ड भूल गए?",
+    "loginButton": "साइन इन करें",
+    "invalidCredentials": "गलत प्रमाण पत्र"
+  },
+  "common": {
+    "save": "सेव करें",
+    "cancel": "रद्द करें",
+    "delete": "हटाएं",
+    "edit": "संपादित करें",
+    "view": "देखें",
+    "download": "डाउनलोड करें",
+    "search": "खोजें",
+    "filter": "फिल्टर",
+    "loading": "लोड हो रहा है...",
+    "error": "त्रुटि",
+    "success": "सफलता",
+    "warning": "चेतावनी",
+    "info": "जानकारी",
+    "back": "वापस",
+    "refresh": "ताज़ा करें",
+    "retry": "पुनः प्रयास करें",
+    "networkError": "नेटवर्क त्रुटि। कृपया अपना कनेक्शन जांचें।"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "trained_at": "2025-10-24T14:35:23.451811Z",
+  "n_docs": 49,
+  "label_distribution": {
+    "cost_overrun": 1.0,
+    "schedule_delay": 0.1836734693877551,
+    "technical_challenges": 0.0,
+    "regulatory_issues": 0.0,
+    "environmental_impact": 0.16326530612244897,
+    "resource_shortage": 0.16326530612244897
+  },
+  "models_dir": "D:\\yash\\SIH\\25185\\backend\\ml\\inference\\saved_models",
+  "artifacts": {
+    "preprocess": "D:\\yash\\SIH\\25185\\backend\\ml\\inference\\saved_models\\preprocess.joblib",
+    "category_models": {
+      "cost_overrun": "D:\\yash\\SIH\\25185\\backend\\ml\\inference\\saved_models\\cost_overrun_model.joblib",
+      "schedule_delay": "D:\\yash\\SIH\\25185\\backend\\ml\\inference\\saved_models\\schedule_delay_model.joblib",
+      "technical_challenges": "D:\\yash\\SIH\\25185\\backend\\ml\\inference\\saved_models\\technical_challenges_model.joblib",
+      "regulatory_issues": "D:\\yash\\SIH\\25185\\backend\\ml\\inference\\saved_models\\regulatory_issues_model.joblib",
+      "environmental_impact": "D:\\yash\\SIH\\25185\\backend\\ml\\inference\\saved_models\\environmental_impact_model.joblib",
+      "resource_shortage": "D:\\yash\\SIH\\25185\\backend\\ml\\inference\\saved_models\\resource_shortage_model.joblib"
+    }
+  }
+}

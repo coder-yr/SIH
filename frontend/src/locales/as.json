@@ -1,0 +1,138 @@
+{
+  "app": {
+    "title": "ডিপিআৰ গুণগত মূল্যায়ন ব্যৱস্থা",
+    "subtitle": "উত্তৰ-পূৰ্বাঞ্চল উন্নয়ন মন্ত্ৰালয়"
+  },
+  "navigation": {
+    "dashboard": "ড্যাশব'ৰ্ড",
+    "upload": "ডিপিআৰ আপল'ড",
+    "analysis": "বিশ্লেষণ",
+    "reports": "ৰিপ'ৰ্ট",
+    "settings": "ছেটিংছ",
+    "logout": "ল'গ আউট"
+  },
+  "dashboard": {
+    "welcome": "ডিপিআৰ মূল্যায়ন ব্যৱস্থালৈ স্বাগতম",
+    "totalDocuments": "মুঠ নথি",
+    "pendingAnalysis": "বিচাৰাধীন বিশ্লেষণ",
+    "completedAnalysis": "সম্পূৰ্ণ বিশ্লেষণ",
+    "highRiskProjects": "উচ্চ ঝুঁকিপূৰ্ণ প্ৰকল্প",
+    "recentUploads": "শেহতীয়া আপল'ড",
+    "analysisOverview": "বিশ্লেষণ সাৰাংশ"
+  },
+  "upload": {
+    "title": "ডিপিআৰ নথি আপল'ড কৰক",
+    "dragAndDrop": "আপোনাৰ ডিপিআৰ ফাইলসমূহ ইয়াত টানি আনি এৰি দিয়ক, বা নিৰ্বাচন কৰিবলৈ ক্লিক কৰক",
+    "supportedFormats": "সমৰ্থিত ফৰ্মেট: PDF, DOC, DOCX (সৰ্বোচ্চ: ৫০MB)",
+    "projectDetails": "প্ৰকল্পৰ বিৱৰণ",
+    "projectType": "প্ৰকল্পৰ প্ৰকাৰ",
+    "projectTitle": "প্ৰকল্পৰ শিৰোনাম",
+    "state": "ৰাজ্য",
+    "district": "জিলা",
+    "estimatedCost": "আনুমানিক খৰচ (₹)",
+    "duration": "সময়কাল (মাহ)",
+    "submit": "আপল'ড আৰু বিশ্লেষণ",
+    "processing": "প্ৰক্ৰিয়াকৰণ..."
+  },
+  "analysis": {
+    "title": "ডিপিআৰ বিশ্লেষণৰ ফলাফল",
+    "overallScore": "সামগ্ৰিক স্ক'ৰ",
+    "completeness": "সম্পূৰ্ণতা",
+    "technicalFeasibility": "কাৰিকৰী সম্ভাৱনীয়তা",
+    "compliance": "অনুপালন",
+    "riskAssessment": "ঝুঁকি মূল্যায়ন",
+    "recommendations": "পৰামৰ্শসমূহ",
+    "missingElements": "অনুপস্থিত উপাদান",
+    "exportReport": "ৰিপ'ৰ্ট ৰপ্তানি",
+    "status": {
+      "analyzed": "বিশ্লেষিত",
+      "processing": "প্ৰক্ৰিয়াকৰণ",
+      "error": "ত্ৰুটি",
+      "uploaded": "আপল'ড কৰা হৈছে",
+      "notFound": "পোৱা নাই"
+    },
+    "scoreOverview": "স্ক'ৰ সাৰাংশ",
+    "completenessScore": "সম্পূৰ্ণতা স্ক'ৰ",
+    "technicalScore": "কাৰিকৰী সম্ভাৱনীয়তা স্ক'ৰ",
+    "complianceScore": "অনুপালন স্ক'ৰ",
+    "missingSections": "অনুপস্থিত অংশসমূহ",
+    "processingMessage": "আপোনাৰ দস্তাবেজ প্ৰক্ৰিয়াকৰণ হৈ আছে",
+    "processingDescription": "ইয়াত কিছু মিনিট সময় লাগিব পাৰে। ছিষ্টেমে আপোনাৰ দস্তাবেজৰ সম্পূৰ্ণতা, কাৰিকৰী সম্ভাৱনীয়তা আৰু অনুপালন বিশ্লেষণ কৰি আছে।",
+    "errorOccurred": "বিশ্লেষণৰ সময়ত এটা ত্ৰুটি হৈছে",
+    "noResultsFound": "কোনো বিশ্লেষণৰ ফলাফল পোৱা নাই। অনুগ্ৰহ কৰি দস্তাবেজ আইডি পৰীক্ষা কৰক বা পিছত পুনৰ চেষ্টা কৰক।",
+    "analyzing": "দস্তাবেজ বিশ্লেষণ কৰি আছে",
+    "noData": "কোনো বিশ্লেষণ তথ্য উপলব্ধ নাই",
+    "startAnalysis": "বিশ্লেষণ আৰম্ভ কৰক",
+    "tabs": {
+      "risk": "ঝুঁকি বিশ্লেষণ",
+      "compliance": "অনুপালন বিশ্লেষণ",
+      "report": "সম্পূৰ্ণ ৰিপ'ৰ্ট"
+    },
+    "risk": {
+      "title": "ঝুঁকি বিশ্লেষণ",
+      "overallRisk": "সামগ্ৰিক ঝুঁকি স্ক'ৰ",
+      "riskLevel": "ঝুঁকিৰ স্তৰ",
+      "riskFactors": "ঝুঁকিৰ কাৰক",
+      "lowRisk": "কম ঝুঁকি",
+      "moderateRisk": "মধ্যমীয়া ঝুঁকি",
+      "highRisk": "উচ্চ ঝুঁকি",
+      "criticalRisk": "গুৰুতৰ ঝুঁকি"
+    },
+    "complianceAnalysis": {
+      "title": "অনুপালন বিশ্লেষণ",
+      "overallStatus": "সামগ্ৰিক স্থিতি",
+      "complianceScore": "অনুপালন স্ক'ৰ",
+      "categoryScores": "শ্ৰেণী স্ক'ৰ",
+      "issues": "অনুপালন সমস্যা",
+      "compliant": "অনুপালন",
+      "partiallyCompliant": "আংশিক অনুপালন",
+      "nonCompliant": "অনুপালনহীন",
+      "severity": {
+        "critical": "গুৰুতৰ",
+        "high": "উচ্চ",
+        "medium": "মধ্যমীয়া",
+        "low": "কম"
+      }
+    },
+    "report": {
+      "title": "বিশ্লেষণ ৰিপ'ৰ্ট",
+      "executiveSummary": "কাৰ্যনিৰ্বাহী সাৰাংশ",
+      "keyFindings": "মুখ্য সিদ্ধান্ত",
+      "detailedAnalysis": "বিস্তৃত বিশ্লেষণ",
+      "reportType": "ৰিপ'ৰ্টৰ প্ৰকাৰ",
+      "generatedOn": "ত সৃষ্টি কৰা হৈছে",
+      "downloadReport": "ৰিপ'ৰ্ট ডাউনল'ড কৰক",
+      "printReport": "ৰিপ'ৰ্ট প্ৰিণ্ট কৰক"
+    },
+    "retrying": "পুনৰ চেষ্টা... (প্ৰচেষ্টা {{count}} / {{max}})",
+    "attemptingRetry": "পুনৰ চেষ্টা {{count}} / {{max}}",
+    "fetchError": "বিশ্লেষণৰ ফলাফল লাভ কৰিবলৈ বিফল"
+  },
+  "auth": {
+    "login": "লগইন",
+    "email": "ইমেইল",
+    "password": "পাছৱৰ্ড",
+    "forgotPassword": "পাছৱৰ্ড পাহৰিছে?",
+    "loginButton": "ছাইন ইন",
+    "invalidCredentials": "অবৈধ প্ৰমাণপত্ৰ"
+  },
+  "common": {
+    "save": "সংৰক্ষণ",
+    "cancel": "বাতিল",
+    "delete": "মচক",
+    "edit": "সম্পাদনা",
+    "view": "চাওক",
+    "download": "ডাউনল'ড",
+    "search": "অনুসন্ধান",
+    "filter": "ফিল্টাৰ",
+    "loading": "ল'ড হৈ আছে...",
+    "error": "ত্ৰুটি",
+    "success": "সফলতা",
+    "warning": "সতৰ্কতা",
+    "info": "তথ্য",
+    "back": "পিছলৈ",
+    "refresh": "সতেজ কৰক",
+    "retry": "পুনৰ চেষ্টা কৰক",
+    "networkError": "নেটৱৰ্ক ত্ৰুটি। অনুগ্ৰহ কৰি আপোনাৰ সংযোগ পৰীক্ষা কৰক।"
+  }
+}

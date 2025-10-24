@@ -1,0 +1,148 @@
+/* App specific styles */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  background-color: #f5f5f5;
+  margin-top: 64px; /* Match navbar height */
+}
+
+.main-content {
+  flex: 1;
+  padding: 16px;
+  padding-top: 84px; /* Account for navbar height + spacing */
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .main-content {
+    padding: 24px;
+    padding-top: 88px; /* Slightly more spacing on larger screens */
+  }
+}
+
+/* Dashboard specific styles */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1976d2;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Upload area styles */
+.upload-area {
+  border: 2px dashed #1976d2;
+  border-radius: 8px;
+  padding: 48px 24px;
+  text-align: center;
+  background-color: rgba(25, 118, 210, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-area:hover {
+  border-color: #1565c0;
+  background-color: rgba(25, 118, 210, 0.1);
+}
+
+.upload-area.dragover {
+  border-color: #1565c0;
+  background-color: rgba(25, 118, 210, 0.15);
+}
+
+/* Analysis results styles */
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 auto 16px;
+}
+
+.score-excellent {
+  background: linear-gradient(135deg, #4caf50, #45a049);
+}
+
+.score-good {
+  background: linear-gradient(135deg, #8bc34a, #7cb342);
+}
+
+.score-fair {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+}
+
+.score-poor {
+  background: linear-gradient(135deg, #f44336, #d32f2f);
+}
+
+/* Progress bars */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1976d2, #42a5f5);
+  transition: width 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .app-body {
+    flex-direction: column;
+  }
+  
+  .main-content {
+    padding: 16px;
+  }
+  
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}

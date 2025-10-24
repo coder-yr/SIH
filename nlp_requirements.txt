@@ -1,0 +1,19 @@
+# NLP Dependencies for DPR Assessment System
+
+# Core NLP Libraries
+spacy>=3.5.0
+nltk>=3.8.1
+transformers>=4.28.0
+
+# Additional dependencies for NLP operations
+scikit-learn>=1.2.0
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Language Models
+# Note: These will be installed using commands:
+# python -m spacy download en_core_web_sm
+# python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('vader_lexicon')"
+
+# Install this requirements file using:
+# pip install -r nlp_requirements.txt
