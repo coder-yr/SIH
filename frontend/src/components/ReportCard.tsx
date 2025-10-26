@@ -26,12 +26,9 @@ import {
   Print as PrintIcon,
   Lightbulb as RecommendIcon,
   Star as KeyFindingIcon,
-  CheckCircle as CheckIcon,
-  Error as ErrorIcon,
-  WarningAmber as WarningIcon,
 } from '@mui/icons-material';
-import { ReportResponse } from '../services/analysis.service';
-import { ReportService, ReportGenerationInput } from '../services/report.service';
+import { ReportResponse, ReportGenerationInput } from '../services/analysis.service';
+import { ReportService } from '../services/report.service';
 
 interface ReportCardProps {
   data: ReportResponse;
@@ -278,66 +275,6 @@ const ReportCard: React.FC<ReportCardProps> = ({
                 </ListItem>
               ))}
             </List>
-          </Box>
-        )}
-
-        {data.nlp_insights && (
-          <Box sx={{ mb: 3 }}>
-            <Typography variant="h6" fontWeight="bold" gutterBottom>
-              AI Insights
-            </Typography>
-            {(data.nlp_insights.environmental_strengths?.length || data.nlp_insights.environmental_weaknesses?.length) ? (
-              <Box sx={{ mb: 2 }}>
-                <Typography variant="subtitle1" fontWeight="medium" gutterBottom>
-                  Environmental Assessment
-                </Typography>
-                <List dense>
-                  {data.nlp_insights.environmental_strengths?.map((s, idx) => (
-                    <ListItem key={`env-s-${idx}`} disableGutters>
-                      <ListItemIcon sx={{ minWidth: 36 }}>
-                        <CheckIcon color="success" fontSize="small" />
-                      </ListItemIcon>
-                      <ListItemText primary={s} primaryTypographyProps={{ variant: 'body2' }} />
-                    </ListItem>
-                  ))}
-                  {data.nlp_insights.environmental_weaknesses?.map((w, idx) => (
-                    <ListItem key={`env-w-${idx}`} disableGutters>
-                      <ListItemIcon sx={{ minWidth: 36 }}>
-                        <ErrorIcon color="warning" fontSize="small" />
-                      </ListItemIcon>
-                      <ListItemText primary={w} primaryTypographyProps={{ variant: 'body2' }} />
-                    </ListItem>
-                  ))}
-                </List>
-              </Box>
-            ) : null}
-
-            {data.nlp_insights.inconsistencies && data.nlp_insights.inconsistencies.length > 0 && (
-              <Box>
-                <Typography variant="subtitle1" fontWeight="medium" gutterBottom>
-                  Inconsistencies
-                </Typography>
-                <List dense>
-                  {data.nlp_insights.inconsistencies.map((inc, idx) => (
-                    <ListItem key={`inc-${idx}`} disableGutters>
-                      <ListItemIcon sx={{ minWidth: 36 }}>
-                        <WarningIcon color={inc.severity === 'high' ? 'error' : inc.severity === 'medium' ? 'warning' : 'info'} fontSize="small" />
-                      </ListItemIcon>
-                      <ListItemText
-                        primary={inc.message}
-                        secondary={inc.type}
-                        primaryTypographyProps={{ variant: 'body2' }}
-                      />
-                      <Chip
-                        label={(inc.severity || 'info').toUpperCase()}
-                        size="small"
-                        color={inc.severity === 'high' ? 'error' : inc.severity === 'medium' ? 'warning' : 'default'}
-                      />
-                    </ListItem>
-                  ))}
-                </List>
-              </Box>
-            )}
           </Box>
         )}
 

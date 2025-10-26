@@ -13,7 +13,6 @@ import {
   Alert,
   Divider,
   useTheme,
-  Grid,
 } from '@mui/material';
 import {
   Warning as WarningIcon,
@@ -22,7 +21,6 @@ import {
   Lightbulb as RecommendIcon,
 } from '@mui/icons-material';
 import { RiskAnalysisResponse } from '../services/analysis.service';
-import MLInsightsCard from './MLInsightsCard';
 
 interface RiskAnalysisCardProps {
   data: RiskAnalysisResponse;
@@ -34,13 +32,6 @@ const RiskAnalysisCard: React.FC<RiskAnalysisCardProps> = ({
   loading = false,
 }) => {
   const theme = useTheme();
-  
-  // Debug: Log data to console
-  React.useEffect(() => {
-    console.log('🔍 RiskAnalysisCard - Full data:', data);
-    console.log('🔍 RiskAnalysisCard - NLP Insights:', data.nlp_insights);
-    console.log('🔍 RiskAnalysisCard - ML Model Used:', data.nlp_insights?.ml_model_used);
-  }, [data]);
 
   const getRiskLevelColor = (level: string) => {
     switch (level.toLowerCase()) {
@@ -88,11 +79,8 @@ const RiskAnalysisCard: React.FC<RiskAnalysisCardProps> = ({
   }
 
   return (
-    <Grid container spacing={3}>
-      {/* Main Risk Analysis Card */}
-      <Grid item xs={12} lg={data.nlp_insights ? 6 : 12}>
-        <Card elevation={3}>
-          <CardContent>
+    <Card elevation={3}>
+      <CardContent>
         {/* Header */}
         <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
           <Typography variant="h6" fontWeight="bold">
@@ -147,27 +135,6 @@ const RiskAnalysisCard: React.FC<RiskAnalysisCardProps> = ({
               },
             }}
           />
-          {typeof data.confidence_score === 'number' && (
-            <>
-              <Box display="flex" justifyContent="space-between" mt={2} mb={1}>
-                <Typography variant="body2" color="text.secondary">
-                  Confidence
-                </Typography>
-                <Typography variant="body2" fontWeight="bold" color="text.primary">
-                  {(data.confidence_score * 100).toFixed(0)}%
-                </Typography>
-              </Box>
-              <LinearProgress
-                variant="determinate"
-                value={data.confidence_score * 100}
-                sx={{
-                  height: 6,
-                  borderRadius: 3,
-                  bgcolor: 'rgba(0,0,0,0.1)',
-                }}
-              />
-            </>
-          )}
         </Box>
 
         <Divider sx={{ my: 2 }} />
@@ -209,15 +176,6 @@ const RiskAnalysisCard: React.FC<RiskAnalysisCardProps> = ({
                   },
                 }}
               />
-              <Box display="flex" justifyContent="flex-end" mt={0.5}>
-                {typeof data.factor_confidences?.[factor.category.toLowerCase().replace(/\s+/g, '_')] === 'number' && (
-                  <Chip
-                    label={`Confidence ${(data.factor_confidences![factor.category.toLowerCase().replace(/\s+/g, '_')] * 100).toFixed(0)}%`}
-                    size="small"
-                    variant="outlined"
-                  />
-                )}
-              </Box>
             </Box>
           ))}
         </Box>
@@ -246,25 +204,16 @@ const RiskAnalysisCard: React.FC<RiskAnalysisCardProps> = ({
           </Box>
         )}
 
-            {/* Analysis Date */}
-            {data.analysis_date && (
-              <Box mt={2}>
-                <Typography variant="caption" color="text.secondary">
-                  Analyzed on: {new Date(data.analysis_date).toLocaleString()}
-                </Typography>
-              </Box>
-            )}
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* ML Insights Card */}
-      {data.nlp_insights && (
-        <Grid item xs={12} lg={6}>
-          <MLInsightsCard nlpInsights={data.nlp_insights} />
-        </Grid>
-      )}
-    </Grid>
+        {/* Analysis Date */}
+        {data.analysis_date && (
+          <Box mt={2}>
+            <Typography variant="caption" color="text.secondary">
+              Analyzed on: {new Date(data.analysis_date).toLocaleString()}
+            </Typography>
+          </Box>
+        )}
+      </CardContent>
+    </Card>
   );
 };
 

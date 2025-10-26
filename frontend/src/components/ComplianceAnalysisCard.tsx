@@ -26,7 +26,6 @@ import {
   Lightbulb as RecommendIcon,
 } from '@mui/icons-material';
 import { ComplianceAnalysisResponse } from '../services/analysis.service';
-import { API_BASE_URL } from '../config';
 
 interface ComplianceAnalysisCardProps {
   data: ComplianceAnalysisResponse;
@@ -295,85 +294,6 @@ const ComplianceAnalysisCard: React.FC<ComplianceAnalysisCardProps> = ({
           </Box>
         )}
 
-        {/* Audit summary and exports */}
-        {data.audit && (
-          <Box sx={{ mt: 3 }}>
-            <Divider sx={{ my: 2 }} />
-            <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-              Audit Summary
-            </Typography>
-            {data.audit.finance_summary && (
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1 }}>
-                <Chip
-                  label={`BOQ Found: ${data.audit.finance_summary.boq_found ? 'Yes' : 'No'}`}
-                  size="small"
-                  color={data.audit.finance_summary.boq_found ? 'success' : 'warning'}
-                  variant="outlined"
-                />
-                {typeof data.audit.finance_summary.unit_rate_coverage === 'number' && (
-                  <Chip
-                    label={`Unit-rate Coverage: ${Math.round((data.audit.finance_summary.unit_rate_coverage || 0) * 100)}%`}
-                    size="small"
-                    variant="outlined"
-                  />
-                )}
-                {typeof data.audit.finance_summary.budget_total === 'number' && (
-                  <Chip
-                    label={`Budget Total: ${Math.round(data.audit.finance_summary.budget_total)}`}
-                    size="small"
-                    variant="outlined"
-                  />
-                )}
-              </Box>
-            )}
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
-              {data.audit.pages_with_budget && data.audit.pages_with_budget.length > 0 && (
-                <Chip label={`Budget pages: ${data.audit.pages_with_budget.join(', ')}`} size="small" />
-              )}
-              {data.audit.pages_with_environment && data.audit.pages_with_environment.length > 0 && (
-                <Chip label={`Env pages: ${data.audit.pages_with_environment.join(', ')}`} size="small" />
-              )}
-            </Box>
-            {data.document_id && (
-              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                <Chip
-                  component="a"
-                  href={`${API_BASE_URL}/compliance/audit/${data.document_id}?format=json`}
-                  clickable
-                  label="Download JSON"
-                  color="primary"
-                  variant="outlined"
-                  size="small"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-                <Chip
-                  component="a"
-                  href={`${API_BASE_URL}/compliance/audit/${data.document_id}?format=csv`}
-                  clickable
-                  label="Download CSV"
-                  color="primary"
-                  variant="outlined"
-                  size="small"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-                <Chip
-                  component="a"
-                  href={`${API_BASE_URL}/compliance/audit/${data.document_id}?format=pdf`}
-                  clickable
-                  label="Open PDF"
-                  color="secondary"
-                  variant="outlined"
-                  size="small"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              </Box>
-            )}
-          </Box>
-        )}
-
         {/* Analysis Date */}
         {data.analysis_date && (
           <Box mt={2}>
@@ -382,11 +302,9 @@ const ComplianceAnalysisCard: React.FC<ComplianceAnalysisCardProps> = ({
             </Typography>
           </Box>
         )}
-
       </CardContent>
     </Card>
   );
-
 };
 
 export default ComplianceAnalysisCard;

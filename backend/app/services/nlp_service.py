@@ -291,86 +291,47 @@ class NLPService:
             logger.error(f"Error summarizing text: {str(e)}")
             return ""
     
-    def detect_language(self, text: str) -> str:
-        if not text:
-            return "en"
-        for ch in text:
-            o = ord(ch)
-            if 0x0900 <= o <= 0x097F:
-                return "hi"
-            if 0x0980 <= o <= 0x09FF:
-                return "as"
-        try:
-            from langdetect import detect  # type: ignore
-            lang = detect(text)
-            if lang in ("hi", "as", "bn", "en"):
-                if lang == "bn":
-                    return "as"
-                return lang
-        except Exception:
-            pass
-        return "en"
-    
     def detect_sections(self, text: str) -> Dict[str, str]:
-        sections: Dict[str, str] = {}
-
-        if not text or len(text) < 50:
-            return sections
-
-        lang = self.detect_language(text)
-
-        aliases: Dict[str, List[str]] = {
-            "executive summary": ["executive summary", "summary", "सारांश", "সাৰাংশ"],
-            "introduction": ["introduction", "project background", "परिचय", "पृष्ठभूमि", "পৰিচয়"],
-            "project title": ["project title", "title", "शीर्षक", "শীৰ্ষক"],
-            "project description": ["project description", "project overview", "overview", "परियोजना विवरण", "প্ৰকল্প বিৱৰণ"],
-            "objectives": ["objectives", "objective", "goals", "उद्देश्य", "लक्ष्य", "উদ্দেশ্য", "লক্ষ্য"],
-            "scope": ["scope of work", "scope", "कार्य का दायरा", "কাৰ্যক্ষেত্ৰ"],
-            "methodology": ["methodology", "implementation plan", "विधि", "পদ্ধতি", "কাৰ্যন্বয়ন পরিকল্পনা"],
-            "technical specification": ["technical specification", "technical specifications", "technical details", "specifications"],
-            "budget": ["budget", "financial", "cost estimate", "cost estimates", "बजट", "ব্যয়", "বাজেট"],
-            "timeline": ["timeline", "schedule", "implementation schedule", "समयरेखा", "সময়সূচী"],
-            "risk assessment": ["risk analysis", "risk assessment", "जोखिम मूल्यांकन", "ঝুঁকি মূল্যায়ন", "ঝুঁকিৰ মূল্যায়ন"],
-            "environmental impact": ["environmental impact", "eia", "पर्यावरणीय प्रभाव", "পৰিবেশগত প্ৰভাৱ"],
-            "compliance": ["compliance", "regulatory", "compliance statement", "अनुपालन", "बিধান"],
-            "social & economic benefits": ["social & economic benefits", "social and economic benefits", "benefits", "सामाजिक एवं आर्थिक लाभ", "সামাজিক আৰু আৰ্থিক লাভ"],
-            "conclusion": ["conclusion", "recommendation", "उपसंहार", "উপসংহাৰ"],
-            "appendix": ["appendix", "annexure", "annexures", "परिशिष्ट", "পরিশিষ্ট"],
-        }
-
-        patterns: List[Tuple[str, re.Pattern]] = []
-        for canon, names in aliases.items():
-            for name in names:
-                pat = re.compile(rf"(?im)^\s*[\dA-Za-z\)\(\.\-]*\s*{re.escape(name)}\b.*$")
-                patterns.append((canon, pat))
-
-        hits: List[Tuple[int, str]] = []
-        for canon, pat in patterns:
-            for m in pat.finditer(text):
-                start = m.start()
-                hits.append((start, canon))
-
-        if not hits:
-            return sections
-
-        hits.sort(key=lambda x: x[0])
-        uniq: List[Tuple[int, str]] = []
-        seen = set()
-        for pos, canon in hits:
-            if canon in seen:
-                continue
-            seen.add(canon)
-            uniq.append((pos, canon))
-
-        for i, (start, canon) in enumerate(uniq):
-            end = uniq[i + 1][0] if i + 1 < len(uniq) else len(text)
-            content = text[start:end].strip()
-            # Trim the heading line itself
-            nl = content.find("\n")
-            if nl != -1:
-                content = content[nl + 1 :].strip()
-            sections[canon] = content
-
+        """
+        Detect common DPR sections in the document text
+        
+        Returns:
+            Dictionary mapping section names to their content
+        """
+        sections = {}
+        
+        # Split by common section header patterns
+        section_pattern = r'(?i)(?:\n|\r|\A)(?:[\d\.]*\s*)([A-Z][A-Za-z\s]+)(?::|\.|\n)'
+        matches = re.finditer(section_pattern, text)
+        
+        prev_match_end = 0
+        current_section = "unknown"
+        
+        # Extract section content
+        for match in matches:
+            section_title = match.group(1).strip().lower()
+            
+            # Check if section title matches known sections
+            matched_section = None
+            for known_section in self.project_sections:
+                if known_section in section_title or section_title in known_section:
+                    matched_section = known_section
+                    break
+            
+            if matched_section:
+                # Save previous section content
+                if current_section != "unknown" and prev_match_end > 0:
+                    section_content = text[prev_match_end:match.start()].strip()
+                    sections[current_section] = section_content
+                
+                current_section = matched_section
+                prev_match_end = match.end()
+        
+        # Add final section
+        if current_section != "unknown" and prev_match_end > 0:
+            section_content = text[prev_match_end:].strip()
+            sections[current_section] = section_content
+            
         return sections
     
     def extract_entities(self, doc) -> List[Dict[str, str]]:
@@ -495,12 +456,7 @@ class NLPService:
             return [text]
             
         # Split by sentences
-        try:
-            sentences = sent_tokenize(text)
-        except LookupError:
-            logger.warning("NLTK punkt tokenizer not available – skipping sentence splitting")
-            return [text]
-        
+        sentences = sent_tokenize(text)
         chunks = []
         current_chunk = ""
         
@@ -664,43 +620,6 @@ class NLPService:
             "weaknesses": weaknesses
         }
     
-    def assess_environmental_impact(self, text: str) -> Dict[str, Any]:
-        if not text:
-            return {"score": 0.5, "strengths": [], "weaknesses": []}
-        tl = text.lower()
-        pos = 0
-        if re.search(r"mitigation", tl):
-            pos += 1
-        if re.search(r"\beia\b|impact assessment", tl):
-            pos += 1
-        if re.search(r"clearance|consent|approval", tl):
-            pos += 1
-        if re.search(r"waste management|reuse|recycle|treatment", tl):
-            pos += 1
-        if re.search(r"sustainab|eco|green", tl):
-            pos += 1
-        neg = 0
-        if re.search(r"deforestation|pollution|emission|discharge|hazardous", tl):
-            neg += 1
-        if re.search(r"significant impact|adverse impact", tl):
-            neg += 1
-        score = max(0.0, min(1.0, 0.4 + pos * 0.12 - neg * 0.1))
-        strengths: List[str] = []
-        weaknesses: List[str] = []
-        if "mitigation" in tl:
-            strengths.append("Mitigation measures described")
-        else:
-            weaknesses.append("Mitigation measures not detailed")
-        if re.search(r"\beia\b|impact assessment", tl):
-            strengths.append("Environmental impact assessment present")
-        else:
-            weaknesses.append("Missing environmental impact assessment")
-        if re.search(r"clearance|consent|approval", tl):
-            strengths.append("Regulatory clearances mentioned")
-        else:
-            weaknesses.append("Regulatory clearances not referenced")
-        return {"score": score, "strengths": strengths, "weaknesses": weaknesses}
-    
     def assess_risk_factors(self, text: str) -> Dict[str, Any]:
         """
         Assess risk factors in the project based on text analysis
@@ -803,60 +722,3 @@ class NLPService:
             "missing_assessments": missing_assessments,
             "has_mitigation": has_mitigation
         }
-
-    
-
-    def detect_inconsistencies(self, text: str) -> List[Dict[str, Any]]:
-        results: List[Dict[str, Any]] = []
-        if not text:
-            return results
-        t = text.lower()
-        amt: Optional[float] = None
-        m = re.search(r"([\d.,]+)\s*(crore|cr|lakh|lac|million|billion)", t)
-        if m:
-            try:
-                val = float(m.group(1).replace(",", ""))
-            except Exception:
-                val = None
-            unit = m.group(2) if m else None
-            mult = 1.0
-            if unit in ("crore", "cr"):
-                mult = 1e7
-            elif unit in ("lakh", "lac"):
-                mult = 1e5
-            elif unit == "million":
-                mult = 1e6
-            elif unit == "billion":
-                mult = 1e9
-            if val is not None:
-                amt = val * mult
-        else:
-            m2 = re.search(r"(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)", t)
-            if m2:
-                try:
-                    amt = float(m2.group(1).replace(",", ""))
-                except Exception:
-                    amt = None
-        months: Optional[int] = None
-        mt = re.search(r"(\d{1,3})\s*(months?|mos?|mths?|month)", t)
-        if mt:
-            try:
-                months = int(mt.group(1))
-            except Exception:
-                months = None
-        manpower: Optional[int] = None
-        mm = re.search(r"(\d{1,4})\s*(workers?|labou?rers?|engineers?)", t)
-        if mm:
-            try:
-                manpower = int(mm.group(1))
-            except Exception:
-                manpower = None
-        if amt is not None and months is not None and amt >= 5e8 and months <= 6:
-            results.append({"type": "budget_timeline_mismatch", "severity": "high", "message": "High budget with very short timeline"})
-        if amt is not None and not re.search(r"breakdown|itemized|boq|bill of quantities|line[- ]?item", t):
-            results.append({"type": "budget_breakdown_missing", "severity": "medium", "message": "Budget mentioned without itemized breakdown"})
-        if months is None and re.search(r"timeline|schedule|duration", t):
-            results.append({"type": "timeline_missing", "severity": "medium", "message": "Timeline referenced but no explicit duration found"})
-        if manpower is not None and months is not None and amt is not None and manpower < 10 and months < 6 and amt > 1e8:
-            results.append({"type": "resource_underallocation", "severity": "medium", "message": "Low manpower vs budget and timeline"})
-        return results

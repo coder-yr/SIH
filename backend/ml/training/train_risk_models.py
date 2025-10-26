@@ -9,7 +9,6 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import classification_report, roc_auc_score, mean_absolute_error
-from sklearn.dummy import DummyClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -51,36 +50,18 @@ def train_multilabel_classifiers(df: pd.DataFrame, cfg: TrainConfig, out_dir: st
     )
 
     for label in RISK_LABELS + ["mitigation"]:
-        ytr = y_train[label]
-        # Choose classifier based on class diversity
-        if hasattr(ytr, "nunique"):
-            classes_n = int(ytr.nunique())
-        else:
-            classes_n = len(set(list(ytr)))
-
-        if classes_n < 2:
-            # Fallback to constant classifier when only one class is present
-            const_val = int(ytr.iloc[0]) if hasattr(ytr, "iloc") else int(list(ytr)[0])
-            clf = DummyClassifier(strategy="constant", constant=const_val)
-        else:
-            clf = LogisticRegression(max_iter=1000, solver="liblinear")
-
         pipe = Pipeline([
             ("tfidf", TfidfVectorizer(max_features=cfg.max_features, ngram_range=(1,2))),
-            ("clf", clf),
+            ("clf", LogisticRegression(max_iter=1000, solver="liblinear")),
         ])
-        pipe.fit(X_train, ytr)
+        pipe.fit(X_train, y_train[label])
         y_pred = pipe.predict(X_test)
-        # Predict proba if available, else synthesize from hard predictions
-        try:
-            y_prob = pipe.predict_proba(X_test)[:, 1]
-        except Exception:
-            y_prob = y_pred.astype(float)
+        y_prob = pipe.predict_proba(X_test)[:,1]
         try:
             auc = roc_auc_score(y_test[label], y_prob)
         except Exception:
             auc = float("nan")
-        report = classification_report(y_test[label], y_pred, output_dict=True, zero_division=0)
+        report = classification_report(y_test[label], y_pred, output_dict=True)
 
         model_path = os.path.join(out_dir, f"{label}_clf.joblib")
         joblib.dump(pipe, model_path)
