@@ -12,6 +12,9 @@ ai_models_backup/
 *.pb
 *.onnx
 *.model
+# Uncomment the following lines if you want to exclude specific AI model directories
+backend/ai_models/
+
 
 # Operating System Files
 .DS_Store
