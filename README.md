@@ -221,15 +221,33 @@ python -m spacy download en_core_web_sm
 python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('vader_lexicon')"
 ```
 
-#### 3. Train Models (Optional)
-```bash
-# Train risk prediction models
-cd backend/ml/training
-python train_risk_models.py
+### AI/ML Model Management
 
-# Train enhanced models
-python train_enhanced_model.py
+**Important:** Large AI model files are not included in this repository due to GitHub's file size limits. They are moved to `ai_models_backup/` during setup.
+
+#### Restoring AI Models
+If you need the AI models for local development:
+
+```bash
+# Copy models back (if they exist in backup)
+cp -r ai_models_backup/* ai_models/ 2>/dev/null || echo "No backup models found"
+
+# Or download fresh models
+cd backend
+python -c "
+import os
+os.makedirs('ai_models/transformers', exist_ok=True)
+# Download models as needed by your application
+"
 ```
+
+#### Model Requirements
+The application expects these models:
+- **HuggingFace Transformers**: facebook/bart-large-mnli for text classification
+- **spaCy**: en_core_web_sm for NLP processing
+- **Custom Risk Models**: Trained joblib models for risk assessment
+
+**Note:** Models are automatically downloaded when first running the application if not present.
 
 ## 🧪 Testing
 
@@ -299,11 +317,10 @@ docker-compose logs -f
 │   ├── package.json
 │   ├── .env                # Frontend environment
 │   └── vite.config.ts
-├── ai_models/              # AI/ML components
-│   ├── nlp/               # NLP models
-│   ├── risk_models/       # Risk assessment models
-│   ├── compliance/        # Compliance checking
-│   └── training/          # Model training scripts
+├── ai_models_backup/       # Large AI model files (not in git)
+│   ├── transformers/      # HuggingFace models
+│   ├── risk_models/       # Custom ML models
+│   └── compliance/        # Compliance checking models
 ├── deployment/            # Deployment configurations
 │   └── docker/           # Docker files
 ├── docs/                  # Documentation
