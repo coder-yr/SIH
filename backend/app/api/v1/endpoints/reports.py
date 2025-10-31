@@ -3,11 +3,21 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from typing import List, Dict, Optional, Any
 from datetime import datetime
+from motor.motor_asyncio import AsyncIOMotorClient
+from bson import ObjectId
+from app.core.config import settings
 
 # NLP Service
 from app.services.nlp_service import NLPService
 
 router = APIRouter()
+_db_client: Optional[AsyncIOMotorClient] = None
+
+def _get_db():
+    global _db_client
+    if _db_client is None:
+        _db_client = AsyncIOMotorClient(settings.MONGODB_URL)
+    return _db_client[settings.MONGODB_DB]
 
 class Section(BaseModel):
     title: str
@@ -185,6 +195,33 @@ async def _build_report_response(input: ReportInput, nlp_service: NLPService) ->
 @router.post("/", response_model=ReportResponse)
 async def generate_report(input: ReportInput, nlp_service: NLPService = Depends(get_nlp_service)):
     return await _build_report_response(input, nlp_service)
+
+@router.get("/{document_id}", response_model=ReportResponse)
+async def get_report_for_document(document_id: str, nlp_service: NLPService = Depends(get_nlp_service)):
+    """Generate a report for a stored document by ID using its extracted text.
+
+    This aligns with the frontend's GET /reports/{document_id} call.
+    """
+    if not ObjectId.is_valid(document_id):
+        raise HTTPException(status_code=400, detail="Invalid document ID format")
+
+    db = _get_db()
+    document = await db.documents.find_one({"_id": ObjectId(document_id)})
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    extracted = document.get("extracted_info", {}) or {}
+    text_value = extracted.get("text") or None
+    if not text_value:
+        try:
+            pages = extracted.get("pages") or []
+            if isinstance(pages, list) and pages:
+                text_value = "\n".join([p.get("text", "") for p in pages if isinstance(p, dict)]) or None
+        except Exception:
+            text_value = None
+
+    report_input = ReportInput(document_id=document_id, text=text_value)
+    return await _build_report_response(report_input, nlp_service)
 
 @router.post("/export", response_class=HTMLResponse)
 async def export_report_html(input: ReportInput, nlp_service: NLPService = Depends(get_nlp_service)):

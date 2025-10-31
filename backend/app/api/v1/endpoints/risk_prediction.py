@@ -7,17 +7,42 @@ from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel, Field
 from typing import List, Dict, Optional, Any
 from datetime import datetime
+from motor.motor_asyncio import AsyncIOMotorClient
+from bson import ObjectId
 
 # NLP Service
 from app.services.nlp_service import NLPService
+from app.core.config import settings
 
 router = APIRouter()
 
 # Optional ML model inference integration
-RISK_MODELS_DIR = os.environ.get(
-    "RISK_MODELS_DIR",
-    os.path.abspath(os.path.join(os.getcwd(), "ai_models", "risk_models"))
-)
+# Resolve candidate model directories robustly across different CWDs
+def _compute_candidate_model_dirs() -> list[str]:
+    candidates: list[str] = []
+    # 1) Explicit env var
+    env_dir = os.environ.get("RISK_MODELS_DIR")
+    if env_dir:
+        candidates.append(env_dir)
+
+    # 2) Repo-root relative fallback: ai_models_backup/risk_models then ai_models/risk_models
+    # risk_prediction.py is at backend/app/api/v1/endpoints/ -> go up 5 levels to repo root
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", ".."))
+    candidates.append(os.path.join(repo_root, "ai_models_backup", "risk_models"))
+    candidates.append(os.path.join(repo_root, "ai_models", "risk_models"))
+
+    # 3) CWD-relative legacy default (in case server started in backend/)
+    candidates.append(os.path.abspath(os.path.join(os.getcwd(), "ai_models", "risk_models")))
+
+    # Deduplicate while preserving order
+    seen = set()
+    unique_candidates: list[str] = []
+    for c in candidates:
+        if c and c not in seen:
+            unique_candidates.append(c)
+            seen.add(c)
+    return unique_candidates
+
 _risk_model = None
 
 def get_risk_model():
@@ -27,9 +52,18 @@ def get_risk_model():
     try:
         # Import lazily to avoid hard dependency
         from ml.inference.risk_inference import RiskModel  # type: ignore
-        if os.path.isdir(RISK_MODELS_DIR):
-            _risk_model = RiskModel(RISK_MODELS_DIR)
-        else:
+        # Try each candidate directory until one works
+        model_loaded = False
+        for cand in _compute_candidate_model_dirs():
+            if os.path.isdir(cand):
+                try:
+                    _risk_model = RiskModel(cand)
+                    model_loaded = True
+                    break
+                except Exception:
+                    # Try next candidate
+                    continue
+        if not model_loaded:
             _risk_model = None
     except Exception:
         _risk_model = None
@@ -66,9 +100,117 @@ class RiskResponse(BaseModel):
     nlp_insights: Optional[Dict[str, Any]] = None
     analysis_date: Optional[str] = None
 
+
 # Create NLP service dependency
 def get_nlp_service():
     return NLPService()
+
+# Simple deterministic text normalization to reduce variability between runs
+def _normalize_text(text: Optional[str]) -> Optional[str]:
+    if not text:
+        return text
+    try:
+        # Normalize newlines and whitespace
+        t = text.replace("\r\n", "\n").replace("\r", "\n")
+        # Replace non-breaking spaces and tabs with single spaces
+        t = t.replace("\u00A0", " ").replace("\t", " ")
+        # Collapse multiple spaces/newlines
+        t = "\n".join(" ".join(line.split()) for line in t.split("\n"))
+        return t.strip()
+    except Exception:
+        return text
+
+# ML status endpoint
+@router.get("/ml/status")
+async def get_ml_status():
+    risk_model = get_risk_model()
+    if risk_model is not None:
+        return {"status": "available", "model": str(risk_model)}
+    else:
+        return {"status": "unavailable"}
+
+# Helper to access MongoDB used by upload/compliance endpoints
+_db_client: Optional[AsyncIOMotorClient] = None
+
+def _get_db():
+    global _db_client
+    if _db_client is None:
+        _db_client = AsyncIOMotorClient(settings.MONGODB_URL)
+    # Use settings.MONGODB_DB (e.g., "dpr_documents") for consistency with upload/compliance
+    return _db_client[settings.MONGODB_DB]
+
+@router.get("/{document_id}", response_model=RiskResponse)
+async def get_risk_for_document(
+    document_id: str,
+    refresh: bool = False,
+    nlp_service: NLPService = Depends(get_nlp_service),
+):
+    """Compute risk for a stored document by ID using its extracted text.
+
+    This aligns with the frontend's GET /risk/{document_id} call.
+    """
+    # Validate ObjectId format
+    if not ObjectId.is_valid(document_id):
+        raise HTTPException(status_code=400, detail="Invalid document ID format")
+
+    # If not refreshing, return cached assessment when available for determinism
+    db = _get_db()
+    if not refresh:
+        try:
+            cached = await db["risk_assessments"].find_one({"document_id": document_id})
+            if cached and isinstance(cached.get("result"), dict):
+                # Return previously computed result
+                return cached["result"]
+        except Exception:
+            pass
+
+    # Load document and extract text (support multiple possible collections)
+    document = None
+    for coll_name in ["dpr_documents", "documents"]:
+        try:
+            document = await db[coll_name].find_one({"_id": ObjectId(document_id)})
+            if document:
+                break
+        except Exception:
+            continue
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    extracted = document.get("extracted_info", {}) or {}
+    # try common fields where text may reside
+    text_value = (
+        extracted.get("text")
+        or document.get("text")
+        or document.get("parsed_text")
+        or document.get("content")
+        or None
+    )
+    # Fallback: try to reconstruct from pages if present
+    if not text_value:
+        try:
+            pages = extracted.get("pages") or []
+            if isinstance(pages, list) and pages:
+                text_value = "\n".join([p.get("text", "") for p in pages if isinstance(p, dict)]) or None
+        except Exception:
+            text_value = None
+
+    # Normalize text and delegate to the existing calculation logic
+    norm_text = _normalize_text(text_value)
+    risk_input = RiskInput(document_id=document_id, text=norm_text)
+    result: RiskResponse = await calculate_risk(risk_input, nlp_service=nlp_service)
+
+    # Cache result for consistent replays (idempotent reads)
+    try:
+        payload = result.model_dump() if hasattr(result, "model_dump") else result.dict()
+        await db["risk_assessments"].update_one(
+            {"document_id": document_id},
+            {"$set": {"document_id": document_id, "result": payload, "updated_at": datetime.utcnow()}},
+            upsert=True,
+        )
+    except Exception:
+        pass
+
+    return result
 
 @router.post("", response_model=RiskResponse)
 @router.post("/", response_model=RiskResponse)
@@ -85,11 +227,11 @@ async def calculate_risk(input: RiskInput, nlp_service: NLPService = Depends(get
     # Initialize risk factors list
     risk_factors = []
     
-    # NLP insights dictionary
-    nlp_insights = None
+    # NLP insights dictionary (frontend expects this, even if minimal)
+    nlp_insights: Dict[str, Any] = {}
     
-    # Prefer text, fall back to content
-    text_value = input.text or input.content
+    # Prefer text, fall back to content, then normalize deterministically
+    text_value = _normalize_text(input.text or input.content)
 
     # If text is provided, analyze with NLP
     if text_value:
@@ -108,13 +250,13 @@ async def calculate_risk(input: RiskInput, nlp_service: NLPService = Depends(get
                 data["risk_assessment"] = risk_assessment["score"]
                 
             # Store NLP insights
-            nlp_insights = {
+            nlp_insights.update({
                 "identified_risks": risk_assessment["identified_risks"],
                 "missing_assessments": risk_assessment["missing_assessments"],
                 "has_mitigation": risk_assessment["has_mitigation"],
                 "risk_mentions": doc_analysis["risk_mentions"][:10],  # Top 10 risk mentions
                 "keywords": doc_analysis["keywords"][:5]  # Top 5 keywords
-            }
+            })
             
             # Build dynamic factor map from assessment
             dynamic_factors = {
@@ -150,7 +292,7 @@ async def calculate_risk(input: RiskInput, nlp_service: NLPService = Depends(get
             # Optional: enhance with ML model predictions if available
             try:
                 risk_model = get_risk_model()
-                if risk_model is not None:
+                if risk_model is not None and text_value:
                     pred = risk_model.predict(text_value)
                     probs = pred.get("probs", {})
                     # Map ML probabilities to our factor space (schedule -> resource_availability proxy)
@@ -169,14 +311,21 @@ async def calculate_risk(input: RiskInput, nlp_service: NLPService = Depends(get
                     if isinstance(mit_p, (int, float)) and mit_p >= 0.5:
                         for k in dynamic_factors:
                             dynamic_factors[k] = max(0.0, min(1.0, dynamic_factors[k] - 0.15))
-                    # Optionally, attach ML prediction summary to insights
-                    if nlp_insights is not None:
-                        nlp_insights["ml_probs"] = probs
-                        nlp_insights["ml_mitigation_prob"] = mit_p
-                        nlp_insights["ml_overall_score"] = pred.get("overall_score")
-            except Exception as _:
-                # Ignore ML errors to keep endpoint robust
-                pass
+                    # Attach ML prediction summary to insights in the structure the frontend expects
+                    nlp_insights["ml_model_used"] = True
+                    nlp_insights["ml_predictions"] = {
+                        "probs": probs,
+                        "mitigation_prob": mit_p,
+                        "overall_score": pred.get("overall_score"),
+                    }
+                else:
+                    # Mark ML as unavailable for UI messaging
+                    nlp_insights.setdefault("ml_model_used", False)
+                    nlp_insights.setdefault("ml_error", "ML models unavailable")
+            except Exception as e:
+                # Ignore ML errors to keep endpoint robust, but surface a hint to the UI
+                nlp_insights.setdefault("ml_model_used", False)
+                nlp_insights["ml_error"] = str(e)
 
             # Commit back to input.data for downstream computation
             input.data = dynamic_factors
@@ -224,7 +373,8 @@ async def calculate_risk(input: RiskInput, nlp_service: NLPService = Depends(get
         risk_factors=risk_factors,
         risk_level=risk_level,
         recommendations=recommendations,
-        analysis_date=datetime.now().isoformat()
+        analysis_date=datetime.now().isoformat(),
+        nlp_insights=nlp_insights or None,
     )
 
 def get_risk_description(factor: str, score: float) -> str:

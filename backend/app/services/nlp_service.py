@@ -70,20 +70,39 @@ try:
     topic_classifier = None
     summarizer = None
     if not LIGHTWEIGHT_NLP and pipeline and AutoTokenizer and AutoModelForSequenceClassification:
+        # Resolve a cache directory that exists; prefer env/settings, fall back to ai_models_backup/transformers
+        def _resolve_cache_dir() -> str:
+            cand: list[str] = []
+            if settings.HUGGINGFACE_CACHE_DIR:
+                cand.append(settings.HUGGINGFACE_CACHE_DIR)
+            # Compute repo root from this file: app/services -> up 3 to backend, up 1 to repo root
+            repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+            cand.append(os.path.join(repo_root, "ai_models_backup", "transformers"))
+            cand.append(os.path.join(repo_root, "ai_models", "transformers"))
+            for c in cand:
+                try:
+                    if c and os.path.isdir(c):
+                        return c
+                except Exception:
+                    continue
+            # Fall back to settings even if not present; HF will create it if needed
+            return settings.HUGGINGFACE_CACHE_DIR or "ai_models/transformers"
+
+        cache_dir = _resolve_cache_dir()
         try:
-            os.environ['TRANSFORMERS_CACHE'] = settings.HUGGINGFACE_CACHE_DIR
+            os.environ['TRANSFORMERS_CACHE'] = cache_dir
             tokenizer = AutoTokenizer.from_pretrained(
-                "facebook/bart-large-mnli", cache_dir=settings.HUGGINGFACE_CACHE_DIR
+                "facebook/bart-large-mnli", cache_dir=cache_dir
             )
             model = AutoModelForSequenceClassification.from_pretrained(
-                "facebook/bart-large-mnli", cache_dir=settings.HUGGINGFACE_CACHE_DIR
+                "facebook/bart-large-mnli", cache_dir=cache_dir
             )
             topic_classifier = pipeline("zero-shot-classification", model=model, tokenizer=tokenizer)
         except Exception as e:
             logger.warning(f"Could not load topic classification model: {str(e)}")
             topic_classifier = None
         try:
-            summarizer = pipeline("summarization", model="facebook/bart-large-cnn", cache_dir=settings.HUGGINGFACE_CACHE_DIR)
+            summarizer = pipeline("summarization", model="facebook/bart-large-cnn", cache_dir=cache_dir)
         except Exception as e:
             logger.warning(f"Could not load summarization model: {str(e)}")
             summarizer = None
